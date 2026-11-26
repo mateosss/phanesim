@@ -35,6 +35,21 @@ uv sync --all-groups
 uv run phanesim --help
 ```
 
+One example environment map, `brown_photostudio_02_2k.exr`, is included in the
+repository. Download the complete CC0 collection on demand from the
+[Phanesim HDRIs dataset](https://huggingface.co/datasets/Starrring/phanesim-hdris):
+
+```bash
+uvx hf download Starrring/phanesim-hdris \
+    --repo-type dataset \
+    --revision 8bf04976b550cd85d744dceaa32ebdf949e1e969 \
+    --include "*.exr" \
+    --local-dir data/hdri
+```
+
+The pinned revision contains 100 maps (about 1.2 GB). Existing files with the
+same content are reused, so the command is safe to run again.
+
 ## Quick start
 
 ### Render one sequence
@@ -126,8 +141,8 @@ REUSE/SPDX metadata for licensing.
 
 ## Third-party assets
 
-These credits must be reproduced wherever the models or rendered datasets are
-shared. They are also recorded in `REUSE.toml`.
+The credits for bundled assets must be reproduced wherever the models or
+rendered datasets are shared. They are also recorded in `REUSE.toml`.
 
 ### Accessory meshes embedded in `data/models/model1/model1.blend`
 
@@ -158,14 +173,14 @@ carry **AGPL-3.0-only**. `model1.blend` is therefore a combined work under
 
 ### Environment maps
 
-The `.exr` files in `data/hdri/` come from
+The complete downloadable collection comes from
 [Poly Haven](https://polyhaven.com/hdris) and
 [ambientCG](https://ambientcg.com/list?type=HDRI), and
 [Open HDRI](https://openhdri.org/). They are all **CC0-1.0** — public domain,
 no attribution required. Each provides both the lighting and the background of
 a render.
 
-Each file is still credited to its author in `REUSE.toml` when the source names
-one. Open HDRI assets are credited to Grzegorz Wronkowski; ambientCG assets
-without a named individual use `NOASSERTION` and retain their source URLs. A
-new map needs an entry there; `reuse lint` fails until it has one.
+Only `brown_photostudio_02_2k.exr` is bundled with this repository; its author
+is recorded in `REUSE.toml`. The other maps are hosted separately in the
+[Phanesim HDRIs dataset](https://huggingface.co/datasets/Starrring/phanesim-hdris)
+and are downloaded into the ignored `data/hdri/` directory when needed.

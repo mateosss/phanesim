@@ -32,5 +32,9 @@ mercury/
 
 tools/
 
+data/hdri/*.exr
+!data/hdri/brown_photostudio_02_2k.exr
+data/hdri/.cache/
+
 .pytest_cache/
 .ruff_cache/

@@ -447,6 +447,11 @@ A **clip** is one continuous stretch of frames in its own directory, with its ow
 `sequence.json` and `animation.json`. Everything varies *between* clips —
 background, body, camera — and only the motion varies *within* one.
 
+The repository includes one environment map. To randomize over the full set,
+download the 100-map collection first using the command in the
+[README](../README.md#requirements-and-setup). Downloaded maps are ignored by
+Git; the bundled example remains available without this extra step.
+
 ```bash
 # 1. Plan. Writes one directory per clip. No rendering, takes seconds.
 uv run phanesim plan-clips --template data/sequences/model1/sequence.json \
