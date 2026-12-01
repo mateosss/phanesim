@@ -12,10 +12,33 @@ path = "data/models/**"
 SPDX-FileCopyrightText = ["Manuel Bastioni, MB-Lab contributors", "2026 Yutong Wan"]
 SPDX-License-Identifier = "AGPL-3.0-only"
 
+# model1 additionally embeds three third-party accessory meshes obtained from
+# Sketchfab under CC-BY-4.0, which requires each creator to be credited.  The
+# full attribution notices that must travel with any redistribution are in
+# README.md under "Third-party assets".
 [[annotations]]
-path = "data/hdri/**"
+path = "data/models/model1/model1.blend"
+SPDX-FileCopyrightText = [
+    "Manuel Bastioni, MB-Lab contributors",
+    "2026 Yutong Wan",
+    "Lizardsking (https://sketchfab.com/lizardsking) - \"543 - Ring\"",
+    "carloshisserich (https://sketchfab.com/carloshisserich) - \"Seiko Watch\"",
+    "Mikaeel Irani (https://sketchfab.com/mirani55) - \"Braided Loop Wristband\"",
+]
+SPDX-License-Identifier = "AGPL-3.0-only AND CC-BY-4.0"
+
+# Bundled example environment map from Poly Haven:
+# https://polyhaven.com/a/brown_photostudio_02
+[[annotations]]
+path = "data/hdri/brown_photostudio_02_2k.exr"
 SPDX-FileCopyrightText = "Sergej Majboroda"
 SPDX-License-Identifier = "CC0-1.0"
+
+# Curated provenance and checksums for the separately hosted HDRI collection.
+[[annotations]]
+path = "data/hdri/metadata.csv"
+SPDX-FileCopyrightText = "2026 Yutong Wan"
+SPDX-License-Identifier = "BSD-3-Clause"
 
 # Covers every sequence directory, including the generated animation
 # descriptions, so new sequences need no further annotation.
