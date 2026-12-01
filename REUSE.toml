@@ -34,6 +34,12 @@ path = "data/hdri/brown_photostudio_02_2k.exr"
 SPDX-FileCopyrightText = "Sergej Majboroda"
 SPDX-License-Identifier = "CC0-1.0"
 
+# Curated provenance and checksums for the separately hosted HDRI collection.
+[[annotations]]
+path = "data/hdri/metadata.csv"
+SPDX-FileCopyrightText = "2026 Yutong Wan"
+SPDX-License-Identifier = "BSD-3-Clause"
+
 # Covers every sequence directory, including the generated animation
 # descriptions, so new sequences need no further annotation.
 [[annotations]]

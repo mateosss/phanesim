@@ -29,6 +29,7 @@ data.
 - Python 3.13 or newer
 - [uv](https://docs.astral.sh/uv/)
 - Blender, available on `PATH`, through `BLENDER_BIN`, or with `--blender`
+- `wget`, only when downloading the optional full HDRI collection
 
 ```bash
 uv sync --all-groups
@@ -36,19 +37,23 @@ uv run phanesim --help
 ```
 
 One example environment map, `brown_photostudio_02_2k.exr`, is included in the
-repository. Download the complete CC0 collection on demand from the
-[Phanesim HDRIs dataset](https://huggingface.co/datasets/Starrring/phanesim-hdris):
+repository. Download the complete CC0 collection on demand from
+[LRZ Sync+Share](https://syncandshare.lrz.de/getlink/fiDG43mJKsVSvcb7efxdEn/):
 
 ```bash
-uvx hf download Starrring/phanesim-hdris \
-    --repo-type dataset \
-    --revision 8bf04976b550cd85d744dceaa32ebdf949e1e969 \
-    --include "*.exr" \
-    --local-dir data/hdri
+bash docs/download_hdris.sh
 ```
 
-The pinned revision contains 100 maps (about 1.2 GB). Existing files with the
-same content are reused, so the command is safe to run again.
+The collection contains 100 maps (about 1.2 GB). Existing files are skipped,
+interrupted downloads can be resumed, and individual maps can be requested by
+name:
+
+```bash
+bash docs/download_hdris.sh indoor_01_2k.exr day_01_2k.exr
+```
+
+Per-file authors, original source URLs, licenses, and SHA-256 checksums are
+recorded in [`data/hdri/metadata.csv`](data/hdri/metadata.csv).
 
 ## Quick start
 
@@ -182,5 +187,5 @@ a render.
 
 Only `brown_photostudio_02_2k.exr` is bundled with this repository; its author
 is recorded in `REUSE.toml`. The other maps are hosted separately in the
-[Phanesim HDRIs dataset](https://huggingface.co/datasets/Starrring/phanesim-hdris)
+[LRZ Sync+Share folder](https://syncandshare.lrz.de/getlink/fiDG43mJKsVSvcb7efxdEn/)
 and are downloaded into the ignored `data/hdri/` directory when needed.
